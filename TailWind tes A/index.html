@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSolution - Solusi Digital Terpercaya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#64748B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased bg-white dark:bg-gray-900 transition-colors duration-300">
+
+    <nav class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-50 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <a href="#" class="text-2xl font-bold text-primary dark:text-blue-400 transition-colors">
+                    <i class="fas fa-bolt"></i> TechSolution
+                </a>
+                
+                <div class="flex items-center gap-4">
+                    <button id="darkModeToggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-moon dark:hidden text-gray-600"></i>
+                        <i class="fas fa-sun hidden dark:inline text-yellow-400"></i>
+                    </button>
+                    
+                    <button id="menuToggle" class="lg:hidden text-gray-600 dark:text-gray-300 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+
+                <div id="mobileMenu" class="hidden lg:flex lg:items-center lg:gap-8 absolute lg:relative top-full left-0 w-full lg:w-auto bg-white dark:bg-gray-800 lg:bg-transparent shadow-lg lg:shadow-none transition-colors">
+                    <div class="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-6 p-4 lg:p-0">
+                        <a href="#home" class="px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-blue-400 font-semibold transition-all duration-300 relative group">
+                            Home
+                            <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-primary group-hover:w-4/5 transition-all duration-300 -translate-x-1/2"></span>
+                        </a>
+                        <a href="#features" class="px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-blue-400 font-semibold transition-all duration-300 relative group">
+                            Features
+                            <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-primary group-hover:w-4/5 transition-all duration-300 -translate-x-1/2"></span>
+                        </a>
+                        <a href="#pricing" class="px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-blue-400 font-semibold transition-all duration-300 relative group">
+                            Pricing
+                            <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-primary group-hover:w-4/5 transition-all duration-300 -translate-x-1/2"></span>
+                        </a>
+                        
+                        <div class="relative group">
+                            <button class="px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-blue-400 font-semibold transition-all duration-300 flex items-center gap-1">
+                                Solutions <i class="fas fa-chevron-down text-xs transition-transform group-hover:rotate-180 duration-300"></i>
+                            </button>
+                            <div class="hidden group-hover:block absolute left-0 mt-2 w-56 bg-white dark:bg-gray-800 rounded-lg shadow-lg py-2 animate-[slideDown_0.3s_ease]">
+                                <a href="#" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:pl-6 transition-all duration-300">
+                                    <i class="fas fa-code text-primary mr-2"></i> Web Development
+                                </a>
+                                <a href="#" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:pl-6 transition-all duration-300">
+                                    <i class="fas fa-mobile-alt text-primary mr-2"></i> Mobile Apps
+                                </a>
+                                <a href="#" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:pl-6 transition-all duration-300">
+                                    <i class="fas fa-cloud text-primary mr-2"></i> Cloud Services
+                                </a>
+                                <a href="#" class="block px-4 py-3 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:pl-6 transition-all duration-300">
+                                    <i class="fas fa-robot text-primary mr-2"></i> AI Integration
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <a href="#about" class="px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-blue-400 font-semibold transition-all duration-300 relative group">
+                            About
+                            <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-primary group-hover:w-4/5 transition-all duration-300 -translate-x-1/2"></span>
+                        </a>
+                        <a href="#contact" class="px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-blue-400 font-semibold transition-all duration-300 relative group">
+                            Contact
+                            <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-primary group-hover:w-4/5 transition-all duration-300 -translate-x-1/2"></span>
+                        </a>
+                        <a href="#" class="mx-4 lg:mx-0 px-6 py-2 bg-primary text-white rounded-lg font-semibold hover:bg-blue-600 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/30 transition-all duration-300">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-gradient text-white py-20 lg:py-32">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 fade-in">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">Transformasi Digital untuk Bisnis Anda</h1>
+                    <p class="text-lg sm:text-xl mb-8 opacity-90 leading-relaxed">Kami menyediakan solusi teknologi terdepan yang membantu bisnis Anda berkembang di era digital. Tingkatkan produktivitas dan efisiensi dengan platform kami.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#" class="px-8 py-4 bg-white text-primary rounded-lg font-semibold text-lg hover:bg-gray-100 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">Mulai Gratis</a>
+                        <a href="#" class="px-8 py-4 border-2 border-white text-white rounded-lg font-semibold text-lg hover:bg-white hover:text-primary hover:-translate-y-1 hover:shadow-xl transition-all duration-300">Lihat Demo</a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=400&fit=crop" alt="Hero Image" class="w-full rounded-2xl shadow-2xl float-animation">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-16 lg:py-24 bg-gray-50 dark:bg-gray-800 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-white">Fitur Unggulan Kami</h2>
+                <p class="text-lg sm:text-xl text-secondary dark:text-gray-400">Solusi lengkap untuk kebutuhan digital bisnis modern Anda</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-8 text-center border border-gray-200 dark:border-gray-700 hover:-translate-y-3 hover:shadow-2xl hover:shadow-primary/10 hover:border-primary transition-all duration-500 group">
+                    <div class="text-6xl text-primary mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h5 class="text-xl font-bold mb-4 text-gray-900 dark:text-white">Performa Cepat</h5>
+                    <p class="text-secondary dark:text-gray-400 leading-relaxed">Aplikasi dengan kecepatan loading super cepat dan optimasi maksimal untuk pengalaman pengguna terbaik.</p>
+                </div>
+                <div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-8 text-center border border-gray-200 dark:border-gray-700 hover:-translate-y-3 hover:shadow-2xl hover:shadow-primary/10 hover:border-primary transition-all duration-500 group">
+                    <div class="text-6xl text-primary mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h5 class="text-xl font-bold mb-4 text-gray-900 dark:text-white">Keamanan Terjamin</h5>
+                    <p class="text-secondary dark:text-gray-400 leading-relaxed">Sistem keamanan berlapis dengan enkripsi tingkat enterprise untuk melindungi data bisnis Anda.</p>
+                </div>
+                <div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-8 text-center border border-gray-200 dark:border-gray-700 hover:-translate-y-3 hover:shadow-2xl hover:shadow-primary/10 hover:border-primary transition-all duration-500 group">
+                    <div class="text-6xl text-primary mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h5 class="text-xl font-bold mb-4 text-gray-900 dark:text-white">Analitik Mendalam</h5>
+                    <p class="text-secondary dark:text-gray-400 leading-relaxed">Dashboard analitik real-time untuk memantau performa dan membuat keputusan berbasis data.</p>
+                </div>
+                <div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-8 text-center border border-gray-200 dark:border-gray-700 hover:-translate-y-3 hover:shadow-2xl hover:shadow-primary/10 hover:border-primary transition-all duration-500 group">
+                    <div class="text-6xl text-primary mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h5 class="text-xl font-bold mb-4 text-gray-900 dark:text-white">Support 24/7</h5>
+                    <p class="text-secondary dark:text-gray-400 leading-relaxed">Tim support profesional siap membantu Anda kapan saja dengan respon cepat dan solusi tepat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 lg:py-24 bg-white dark:bg-gray-900 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-white">Apa Kata Klien Kami</h2>
+                <p class="text-lg sm:text-xl text-secondary dark:text-gray-400">Kepercayaan dari ribuan perusahaan di seluruh Indonesia</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-8 border border-gray-200 dark:border-gray-700 hover:-translate-y-2 hover:shadow-xl transition-all duration-300 group">
+                    <div class="text-yellow-400 mb-4 text-lg">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-secondary dark:text-gray-400 mb-6 leading-relaxed">"Platform ini benar-benar mengubah cara kami mengelola bisnis. Efisiensi meningkat drastis dan tim kami lebih produktif dari sebelumnya."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="overflow-hidden rounded-full w-16 h-16 flex-shrink-0">
+                            <img src="https://i.pravatar.cc/60?img=1" alt="User" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                        </div>
+                        <div>
+                            <h6 class="font-bold text-gray-900 dark:text-white">Budi Santoso</h6>
+                            <small class="text-secondary dark:text-gray-400">CEO, PT Digital Maju</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-8 border border-gray-200 dark:border-gray-700 hover:-translate-y-2 hover:shadow-xl transition-all duration-300 group">
+                    <div class="text-yellow-400 mb-4 text-lg">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-secondary dark:text-gray-400 mb-6 leading-relaxed">"Support team yang luar biasa responsif. Setiap kendala selalu ditangani dengan cepat dan profesional. Highly recommended!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="overflow-hidden rounded-full w-16 h-16 flex-shrink-0">
+                            <img src="https://i.pravatar.cc/60?img=5" alt="User" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                        </div>
+                        <div>
+                            <h6 class="font-bold text-gray-900 dark:text-white">Siti Rahayu</h6>
+                            <small class="text-secondary dark:text-gray-400">Manager, CV Berkah Jaya</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-8 border border-gray-200 dark:border-gray-700 hover:-translate-y-2 hover:shadow-xl transition-all duration-300 group">
+                    <div class="text-yellow-400 mb-4 text-lg">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-secondary dark:text-gray-400 mb-6 leading-relaxed">"ROI yang kami dapatkan sangat signifikan. Investasi terbaik untuk transformasi digital perusahaan kami. Terima kasih TechSolution!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="overflow-hidden rounded-full w-16 h-16 flex-shrink-0">
+                            <img src="https://i.pravatar.cc/60?img=8" alt="User" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                        </div>
+                        <div>
+                            <h6 class="font-bold text-gray-900 dark:text-white">Ahmad Wijaya</h6>
+                            <small class="text-secondary dark:text-gray-400">Founder, Startup Inovasi</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="py-16 lg:py-24 bg-gray-50 dark:bg-gray-800 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-white">Paket Harga Fleksibel</h2>
+                <p class="text-lg sm:text-xl text-secondary dark:text-gray-400">Pilih paket yang sesuai dengan kebutuhan bisnis Anda</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-8 border-2 border-gray-200 dark:border-gray-700 hover:-translate-y-2 hover:scale-105 hover:shadow-xl transition-all duration-500">
+                    <h5 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Starter</h5>
+                    <div class="mb-8">
+                        <span class="text-5xl font-bold text-gray-900 dark:text-white">Rp 299K</span>
+                        <span class="text-secondary dark:text-gray-400 text-lg">/bulan</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check text-green-500 mr-3 text-lg"></i> 5 User Aktif
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check text-green-500 mr-3 text-lg"></i> 10GB Storage
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check text-green-500 mr-3 text-lg"></i> Basic Support
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check text-green-500 mr-3 text-lg"></i> Email Integration
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-times mr-3 text-lg"></i> Advanced Analytics
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-times mr-3 text-lg"></i> API Access
+                        </li>
+                    </ul>
+                    <a href="#" class="block w-full py-4 text-center border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary hover:text-white hover:-translate-y-1 transition-all duration-300">Pilih Paket</a>
+                </div>
+                <div class="bg-white dark:bg-gray-900 rounded-xl shadow-lg border-2 border-primary p-8 relative hover:-translate-y-2 hover:scale-105 hover:shadow-2xl transition-all duration-500">
+                    <span class="absolute -top-4 right-8 bg-primary text-white px-6 py-2 rounded-full text-sm font-bold pulse-animation">Most Popular</span>
+                    <h5 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Professional</h5>
+                    <div class="mb-8">
+                        <span class="text-5xl font-bold text-gray-900 dark:text-white">Rp 599K</span>
+                        <span class="text-secondary dark:text-gray-400 text-lg">/bulan</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check text-green-500 mr-3 text-lg"></i> 20 User Aktif
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check text-green-500 mr-3 text-lg"></i> 50GB Storage
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check text-green-500 mr-3 text-lg"></i> Priority Support
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check text-green-500 mr-3 text-lg"></i> Email Integration
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check text-green-500 mr-3 text-lg"></i> Advanced Analytics
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-times mr-3 text-lg"></i> API Access
+                        </li>
+                    </ul>
+                    <a href="#" class="block w-full py-4 text-center bg-primary text-white rounded-lg font-semibold hover:bg-blue-600 hover:-translate-y-1 hover:shadow-lg transition-all duration-300">Pilih Paket</a>
+                </div>
+                <div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-8 border-2 border-gray-200 dark:border-gray-700 hover:-translate-y-2 hover:scale-105 hover:shadow-xl transition-all duration-500">
+                    <h5 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Enterprise</h5>
+                    <div class="mb-8">
+                        <span class="text-5xl font-bold text-gray-900 dark:text-white">Rp 999K</span>
+                        <span class="text-secondary dark:text-gray-400 text-lg">/bulan</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check text-green-500 mr-3 text-lg"></i> Unlimited Users
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check text-green-500 mr-3 text-lg"></i> 200GB Storage
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check text-green-500 mr-3 text-lg"></i> 24/7 Support
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check text-green-500 mr-3 text-lg"></i> Email Integration
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check text-green-500 mr-3 text-lg"></i> Advanced Analytics
+                        </li>
+                        <li class="flex items-center text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-check text-green-500 mr-3 text-lg"></i> API Access
+                        </li>
+                    </ul>
+                    <a href="#" class="block w-full py-4 text-center border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary hover:text-white hover:-translate-y-1 transition-all duration-300">Pilih Paket</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 dark:bg-black text-white py-16 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 mb-8">
+                <div class="lg:col-span-2">
+                    <h5 class="text-2xl font-bold mb-4"><i class="fas fa-bolt"></i> TechSolution</h5>
+                    <p class="text-gray-400 mb-6 leading-relaxed">Solusi digital terpercaya untuk transformasi bisnis Anda menuju era digital yang lebih maju dan efisien.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-white text-xl hover:text-primary hover:-translate-y-1 transition-all duration-300">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-white text-xl hover:text-primary hover:-translate-y-1 transition-all duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-white text-xl hover:text-primary hover:-translate-y-1 transition-all duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-white text-xl hover:text-primary hover:-translate-y-1 transition-all duration-300">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h6 class="font-bold mb-4 text-lg">Products</h6>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Security</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="font-bold mb-4 text-lg">Company</h6>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">About</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Team</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="font-bold mb-4 text-lg">Resources</h6>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Documentation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Guides</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">API</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="font-bold mb-4 text-lg">Support</h6>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Status</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Community</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-gray-700 my-8">
+            <div class="text-center text-gray-400">
+                <p>&copy; 2025 TechSolution. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.documentElement.classList.add('dark');
+        }
+
+        darkModeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('darkMode', document.documentElement.classList.contains('dark'));
+        });
+    </script>
+</body>
+</html>
